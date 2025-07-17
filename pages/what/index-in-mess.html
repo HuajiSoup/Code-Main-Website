@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huaji Mess Universe</title>
+<link rel="icon" href="../../res/favicon.ico">
+
+<style>
+    * {
+        margin: 0;
+    }
+    .header {
+        position: fixed;
+        left: 0; top: 0;
+        width: 100%;
+        height: 60px;
+        z-index: +2;
+        background-color: rgba(80, 80, 80, 0.6);
+        display: flex;
+        align-items: center;
+    }
+    .footer {
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        height: 250px;
+        background-color: rgb(40, 44, 52);
+    }
+    fl img {
+        transform: scale(1);
+        transition: transform 0.3s cubic-bezier(0,0,0,1);
+    }
+    fl img:hover {
+        transform: scale(1.15);
+    }
+    .hbutton {
+        width: 22vw;
+        height: 7vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(0, 204, 255);
+        border-radius: 9px;
+        font-size: 4.4vw;
+        color:#000;
+        filter: blur(0px);
+        transition: background-color 0s ease-out;
+    }
+    .hbutton:hover {
+        background-color: rgb(0, 185, 231);
+    }
+    .textboard {
+        width: 88vw;
+        height: auto;
+        border-radius: 7px;
+        padding: 0.5vw;
+        margin-bottom: 20px;
+        background-color: rgb(54, 54, 54);
+        font-family:Arial, Helvetica, sans-serif;
+    }
+    .textboard p {
+        font-size: 2.8vh;
+        color: rgb(240, 248, 255);
+    }
+    .textboard hr {
+        margin: 10px;
+        height: 2px;
+        background-color: rgb(128, 128, 128);
+    }
+    .textboard a {
+        color: aqua;
+    }
+    .background {
+        height: 120vh;
+        width: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: -2;
+        background-color: rgb(0, 0, 0);
+        background-size: cover; 
+        background-position: center; 
+    }
+    .wpcolor {
+        position: absolute;
+        width: 70vw;
+        height: 145vh;
+        z-index: -1;
+        /* animation: appearLeft 5s ease-in-out infinite; */
+    }
+    @keyframes appearLeft {
+        from {
+            left: 0;
+        }
+        50% {
+            left: -10vw;
+        }
+        to {
+            left: 0;
+        }
+    }
+</style>
+
+</head>
+
+<body style="background-color: rgb(32, 32, 32); height: 100%;">
+    
+<div class="header">
+    <a href="./index.html">
+        <img src="./res/logo_text.png" style="width: 50%; padding-left: 5%">
+    </a>
+</div>
+
+<div>
+    
+    <div class="background" style="background-image: url('./res/bg-hu.png');"></div>
+    <div class="wpcolor" style="background-image: linear-gradient(to right, rgb(0, 192, 250), rgba(0, 192, 250, 0));"></div>
+    <div style="position: absolute; top: 16vh; width: 100%; z-index: -1;">
+        <fl><img src="./res/intro_text_1.png" style=" display: block; width: 45vw;"></fl>
+        <fl><img src="./res/intro_text_2.png" style=" width: 45vw;"></fl>
+    </div>
+    
+    <a href="./download.html">
+        <div class="hbutton" style="position: absolute; left: 11.5vw; top: calc(16vh + (45vw / 2.9) * 1.45);">
+            <p>Get Fun!</p>
+        </div>
+    </a>
+    
+    <div style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(32, 32, 32));
+                height: 35vh; width: 100%; position: absolute; left: 0; top: 110vh;"></div>
+    
+    <div class="textboard" id="text-board" style="position: absolute; left: 6vw; top: 105vh;">
+        <div style="text-align: center;">
+            <h1 style="margin: 5vh; font-size: 4.5vw; color: aliceblue;
+                        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">WELCOME TO HUAJI UNIVERSE!</h1>
+        </div>
+        <p>
+            我们稽之宇宙是<b>专业的</b>不专业公司，是国内的一家<b>国内的</b>公司。<br>
+            我们将坚持<b>滑天下之大稽</b>共享原则，努力创建<b>滑稽型</b>公司环境。<br>
+            目前，国际滑稽发展的形势每况愈下，滑稽吧的热度远不如前，这更需要<b>新贴吧</b>和<b>大滑稽</b>的引领。<br>
+            我们将高举<b>被我们高举的伟大旗帜</b>，为解决人类水贴问题提供了<b>滑稽智慧</b>和<b>滑稽方案</b>。<br>
+            到2077年，我们将实现<b>滑稽吧不伟大复兴</b>，建设<b>富强民主文明和谐美丽</b>的社会主义现代化滑稽吧！<br>
+            <hr>
+        </p>
+        <p>
+            伟大复兴的第一步：背出师表。<br>
+            <b>出师表</b><br>
+            <i>诸葛亮</i><br>
+            　　先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。
+            诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。<br>
+            　　宫中府中，俱为一体，陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理，不宜偏私，使内外异法也。<br>
+            　　侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以遗陛下。愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。<br>
+            　　将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。<br>
+            　　亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也。侍中、尚书、长史、参军，
+            此悉贞良死节之臣，愿陛下亲之信之，则汉室之隆，可计日而待也。<br>
+            　　臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。
+            后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。<br>
+            　　先帝知臣谨慎，故临崩寄臣以大事也。受命以来，夙夜忧叹，恐托付不效，以伤先帝之明，故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，
+            庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。至于斟酌损益，进尽忠言，则攸之、祎、允之任也。<br>
+            　　愿陛下托臣以讨贼兴复之效，不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎；
+            陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏，臣不胜受恩感激。<br>
+            今当远离，临表涕零，不知所言。 <br>
+        </p>
+        <p>
+            <b>译文：</b><br>
+            　　先帝开创的大业未完成一半却中途去世了。现在天下分为三国，蜀汉国力薄弱，处境艰难。这确实是国家危急存亡的时期啊。
+            不过宫廷里侍从护卫的官员不懈怠，战场上忠诚有志的将士们奋不顾身，大概是他们追念先帝对他们的特别的知遇之恩（作战的原因），想要报答在陛下您身上。
+            （陛下）你实在应该扩大圣明的听闻，来发扬光大先帝遗留下来的美德，振奋有远大志向的人的志气，不应当随便看轻自己，说不恰当的话，以致于堵塞人们忠心地进行规劝的言路。
+            皇宫中和朝廷里的大臣，本都是一个整体，奖惩功过，不应有所不同。如有作恶违法的人，或行为忠善的人，都应该交给主管官吏评定对他们的惩奖，以显示陛下处理国事的公正严明,
+            而不应当有偏袒和私心，使宫内和朝廷奖罚方法不同。侍中、侍郎郭攸之、费祎、董允等人，都是善良诚实、心志忠贞纯洁的人，他们的志向和心思忠诚无二。
+            因此先帝选拔他们留给陛下。我认为宫中之事，无论事情大小，都拿来跟他商讨，这样以后再去实施，一定能够弥补缺点和疏漏之处。得到更多的好处。
+            将军向宠，性格和品行善良公正，精通军事，从前任用时，先帝称赞他很有才能，因此众人商议推举他做中部督。我认为禁军营中的事，都拿来跟他商讨，
+            就一定能使军队团结一心，不同才能的人各得其所。亲近贤臣，疏远小人，这是前汉所以兴盛的原因；亲近小人，疏远贤臣，这是后汉之所以衰败的原因。
+            先帝在世的时候，每逢跟我谈论这些事情，未尝不叹息而痛恨桓帝、灵帝时期的腐败。侍中、尚书、长史、参军，这些人都是忠贞善良、守节不逾的大臣，
+            望陛下亲近他们，信任他们，那么汉朝的复兴，就指日可待了。我本来是平民，在南阳亲自耕田，在乱世中苟且保全性命，不奢求在诸侯之中出名。
+            先帝不因为我身份卑微，屈尊下驾来看我，三次去我的茅庐拜访我，征询我对时局大事的意见，我因此十分感动，就答应为先帝奔走效劳。
+            后来遇到兵败，在兵败的时候接受任务，形势危急之时奉命出使，从这以来二十一年了。先帝知道我做事小心谨慎，所以临终时把国家大事托付给我。接受遗命以来，我日夜忧虑叹息，
+            只怕先帝托付给我的大任不能实现，以致损伤先帝的知人之明，所以我五月渡过泸水，深入到人烟稀少的地方。
+            现在南方已经平定，兵员装备已经充足，应当激励将领士兵，平定中原，希望用尽我平庸的才能，铲除奸邪凶恶的敌人，兴复汉室的任务托付给我，返还旧都。
+            这是我用以报答先帝尽忠陛下的职责。至于处理事务，斟酌情理，毫无保留地贡献忠言，那是郭攸之、费祎、董允的责任。希望陛下能够把讨伐曹魏、兴复汉室的任务托付给我，
+            若不能完成，就治我的罪，（从而）用来告慰先帝的在天之灵。如果没有振兴圣德的建议，那就责备郭攸之、费祎、董允等人的怠慢。来揭示他们的过失；
+            陛下也应自行谋划，毫无保留地进献忠诚的建议，采纳正确的言论，深切追念先帝临终留下的教诲。我感激不尽。
+            今天(我)将要告别陛下远行了，面对这份奏表禁不住热泪纵横，不知道该说什么。<br>
+            <i>*译文来自<a href="https://hanyu.baidu.com/shici/detail?pid=3bae8ab343d84e359bea52e48db609d2&from=kg0">百度汉语</a>。</i>
+        </p>
+    </div>
+</div>
+
+<script>
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+.gamelogo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 96px;
+    height: 32.6px;
+    display: flex;
+    background-image: url('../../../../res/logo_text.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+}

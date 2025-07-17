@@ -1,0 +1,50 @@
+.product {
+    display: flex;
+    flex-direction: column;
+    padding: 2vh 0;
+    background-color: #303030;
+}
+.product .icon {
+    width: 17vw;
+    height: 17vw;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-shrink: 0;
+}
+.product .pintro {
+    display: flex;
+    flex-direction: row;
+}
+.product .pintro h3 {
+    font-size: 2em;
+}
+.product .pbuttons {
+    display: flex;
+    flex-direction: row-reverse;
+}
+.product .pbuttons a.pbutton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px;
+    cursor: pointer;
+}
+.product .pbuttons a.download-btn .ico {background-image: url("../../res/old/icon-download.png");}
+.product .pbuttons a.code-btn .ico {background-image: url("../../res/old/icon_code.png");}
+.textboard .product:nth-of-type(even) {
+    background-color: #202020;
+}
+
+@supports (mask: url("../../res/icon-help.svg")) or (-webkit-mask: url("../../res/icon-help.svg")) {
+    .product .pbuttons a.download-btn .ico {
+        background-image: none;
+        mask-image: url("../../res/icon-download.svg");
+        -webkit-mask-image: url("../../res/icon-download.svg");
+    }
+    .product .pbuttons a.code-btn .ico {
+        background-image: none;
+        mask-image: url("../../res/icon-code.svg");
+        -webkit-mask-image: url("../../res/icon-code.svg");
+    }
+}

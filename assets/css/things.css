@@ -1,0 +1,43 @@
+main .textboard .row {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
+}
+main .textboard .row .card-container {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.card-container .box {
+    flex: 0 0 25%;
+    box-sizing: border-box;
+    padding: 2px;
+}
+.card-container a.card {
+    box-sizing: border-box;
+    display: flex;
+    border: 1px solid aliceblue;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    font-size: 1em;
+    color: aliceblue;
+}
+.card-container .icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background-size: cover;
+}
+.card-container a.card:hover, .card-container a.card:focus {
+    border-color: orange;
+}
+
+@media (min-width: 1100px) {.card-container .box {flex-basis: 25%;}}
+@media (min-width: 700px) and (max-width: 1100px) {.card-container .box {flex-basis: 50%;}}
+@media (min-width: 400px) and (max-width: 700px) {.card-container .box {flex-basis: 100%;}}
+@media (max-width: 400px) {
+    .card-container .box {flex-basis: 100%;}
+    .card-container .card > div > p {display: none;} 
+}

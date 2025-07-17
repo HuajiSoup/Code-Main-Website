@@ -1,0 +1,348 @@
+:root {
+    --cubic-ease-out: cubic-bezier(.22,.61,.36,1);
+}
+html {
+    scroll-behavior: smooth;
+}
+* {
+    margin: 0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+::selection {
+    background-color: rgba(128, 128, 128, 0.75);
+}
+header button, footer button {
+    background-color: transparent;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+p.split {
+    text-align: center;
+}
+p.split:before, p.split:after {
+    content: "";
+    display: inline-block;
+    width: 30%;
+    height: 1px;
+    margin: 5px;
+    background-color: aliceblue;
+}
+a.pbutton, a.card {
+    text-decoration: none;
+}
+.pbutton {
+    box-sizing: border-box;
+    padding: 0.3em 1.2em;
+    border: 1px aliceblue solid;
+    border-radius: 6px;
+    background-color: transparent;
+    font-size: 1.1em;
+    color: aliceblue;
+    cursor: pointer;
+    transition: background-color 200ms ease-in-out,
+                box-shadow 200ms ease-in-out;
+}
+.pbutton:hover, .pbutton:focus {
+    background-color: rgba(240, 248, 255, 0.2);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.66);
+}
+[data-text]:hover:after {
+    content: attr(data-text);
+    color: black;
+    font-size: 0.8em;
+    position: absolute;
+    border: 2px solid #ffc354;
+    padding: 6px;
+    background-color: #e0b173;
+}
+[data-img] img {
+    height: 1.5em;
+    width: 1.5em;
+}
+.ico {
+    width: 1.3em;
+    height: 1.3em;
+    flex-shrink: 0;
+    background-color: aliceblue;
+    background: url("../../res/old/icon-help.png") center / 1.3em 1.3em no-repeat;
+}
+
+body {
+    width: 100%;
+    background-color: #202020;
+    overflow-x: hidden;
+}
+header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 60px;
+    z-index: 15;
+    background-color: rgba(80, 80, 80, 0.6);
+}
+header .top .logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 128px;
+    height: 43.5px;
+    margin-left: 6.4px;
+    flex-shrink: 0;
+    background: url("../../res/logo_text.png") center / contain no-repeat;
+    cursor: pointer;
+}
+header .top .logo:after {
+    content: "";
+    position: absolute;
+    right: -25px;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+    border-left-color: aliceblue;
+}
+header .menu {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    width: 0; /* 180px */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 20px 20px 0;
+    box-shadow: 10px 0 10px #1d1d1d;
+    overflow-x: hidden;
+    flex-direction: column;
+    background-color: #232727;
+    transition: width 300ms var(--cubic-ease-out);
+}
+.menu p {
+    color: #e4e4e4;
+    white-space: nowrap;
+}
+.menu .exit {
+    position: relative;
+    left: 75%;
+    width: 20px;
+    height: 20px;
+    margin: 10px;
+    background: url("../../res/old/icon-exit.png") center / contain no-repeat;
+    cursor: pointer;
+}
+.menu .exit:hover, .menu .exit:focus {
+    transform: scale(1.2);
+}
+.menu .profile {
+    margin: 8px 0;
+    display: flex;
+}
+.menu .profile .photo {
+    margin: 0 10px 0 8px;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: url("../../res/huajisoup.png") center / contain no-repeat;
+    border-radius: 50%;
+    border-width: 2px;
+}
+.main-menu {
+    display: flex;
+    flex-direction: column;
+}
+.main-menu .box {
+    position: relative;
+    padding: 3px 0 3px 10px; /* -35 <=> +10 */
+    opacity: 1;
+    animation: menuShow 300ms var(--cubic-ease-out) 1 forwards;
+}
+.main-menu a {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    width: 100%;
+    text-decoration: none;
+    border-radius: 6px 0 0 6px;
+    background-color: transparent;
+    transition: background-color 200ms ease-in-out;
+}
+.main-menu a p {
+    line-height: 42px;
+    font-size: 1rem;
+}
+.main-menu a .ico {
+    background-image: url("../../res/old/icon-home.png");
+    margin: 6px;
+}
+.main-menu a:hover, .main-menu a:focus {
+    background-color: #727272;
+}
+header .cover {
+    position: fixed;
+    z-index: 19;
+    display: none;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+main {
+    position: relative;
+    z-index: 0;
+    min-height: 100vh;
+    margin-top: 60px; /* header */
+}
+main .banner {
+    z-index: 1;
+    left: 0;
+    top: 0;
+    height: 110px;
+    width: 100%;
+    background-color: #000;
+    background-image: url('../../res/intro_text_1.png'), url('../../res/bg-hu-small.png');
+    background-position: right, left;
+    background-size: auto 50%, auto 100%;
+    background-repeat: no-repeat;
+    border-top: 4px solid #1c58b3;
+    border-bottom: 4px solid #1c58b3;
+}
+.textboard {
+    width: 100%;
+    position: relative;
+    z-index: +10;
+    display: flex;
+    justify-content: center;
+    color: white;
+    background-color: #161616;
+    font-size: 1.1rem;
+}
+.textboard .box {
+    display: block;
+    width: 90%;
+}
+.textboard .box > hr {
+    margin: 10px;
+    background-color: rgba(128, 128, 128, 0.7);
+}
+.textboard .box a:not(.pbutton, .card) {
+    color: aqua;
+}
+.textboard .box > h1.main-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    white-space: nowrap;
+    line-height: 2;
+    font-size: 2.5em;
+    font-weight: 800;
+    color: aliceblue;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.textboard .box > h1.main-title:before { /* huajihead */
+    content: "";
+    width: 90px;
+    height: 90px;
+    margin: 4vh;
+    border: 3px;
+    border-radius: 50%;
+    background: url("../../res/huajisoup.png") center / cover;
+    animation: rotateSelf 25s linear infinite;
+}
+.textboard .box > h2.main-title {
+    font-size: 1.6em;
+    font-weight: 400;
+    line-height: 1.8;
+    padding-left: 0.5em;
+    border-left: aqua 5px solid;
+}
+footer {
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    padding-top: 2vh;
+    padding-bottom: 2vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #282c34;
+    border-top: 4px solid #1c58b3;
+    z-index: 15;
+}
+footer p {
+    color: gray;
+    font-size: 1rem;
+}
+footer .icon-link {
+    position: relative;
+    top: 0;
+    width: 2.8rem;
+    height: 2.8rem;
+    text-align: center;
+    border-radius: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin: 0.5vh;
+    cursor: pointer;
+    transition: top 300ms var(--cubic-ease-out);
+}
+footer .icon-link:hover, footer .icon-link:focus {
+    top: -1vh;
+}
+
+@keyframes rotateSelf {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+@keyframes titleAppear {
+    from {
+        transform: scale(1.5);
+        opacity: 0;
+    } to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+@keyframes menuShow {
+    from {
+        left: -35px;
+        opacity: 0;
+    }
+    to {
+        left: 0;
+        opacity: 1;
+    }
+}
+
+@media (min-width: 1333px) {
+    main .textboard .box {
+        width: 1200px;
+    }
+}
+@supports (mask: url("../../res/icon-help.svg")) or (-webkit-mask: url("../../res/icon-help.svg")) {
+    .ico {
+        background-color: aliceblue;
+        background-image: none;
+        mask: url("../../res/icon-help.svg") center / 1.3em 1.3em no-repeat;
+        -webkit-mask: url("../../res/icon-help.svg") center / 1.3em 1.3em no-repeat;
+    }
+    .main-menu a .ico {
+        mask-image: url("../../res/icon-home.svg");
+        transition: background-color 500ms ease-out;
+    }
+    .main-menu a:hover .ico, .main-menu a:focus .ico {
+        background-color: #adff2f;
+    }
+    .main-menu .exit {
+        background: none;
+        mask: url("../../res/icon-exit.svg") center / contain no-repeat;
+        background-color: aliceblue;
+    }
+}

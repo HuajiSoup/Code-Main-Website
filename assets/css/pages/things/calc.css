@@ -1,0 +1,29 @@
+.main {
+    margin: auto;
+    width: 33.3vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.main h1 {
+    font-size: 10vh;
+    /* margin-bottom: 12vh; */
+}
+.main b {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 8vh;
+}
+.main input {
+    height: 8vh;
+    width: 30vh;
+    margin-bottom: 5vh;
+    color: black;
+    font-size: 7vh;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+}
+.main .btn {
+    height: 5vh;
+    width: 17vh;
+    font-size: 3vh;
+}

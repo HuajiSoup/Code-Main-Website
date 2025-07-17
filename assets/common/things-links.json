@@ -1,0 +1,30 @@
+{
+    "html_path": "./pages/things",
+    "icon_path": "./res/pages/things",
+    "links": [
+        {
+            "title": "半自动计算器",
+            "icon": "calc",
+            "desc": "人工计算每一道数学题，锻炼大脑，预防痴呆",
+            "file": "calc"
+        },
+        {
+            "title": "烟花",
+            "icon": "fireworks",
+            "desc": "新年快乐！我们为大家准备了滑稽牌烟花！",
+            "file": "fireworks"
+        },
+        {
+            "title": "重力球",
+            "icon": "g-balls",
+            "desc": "弱智且低配的2D物理引擎",
+            "file": "g-balls"
+        },
+        {
+            "title": "The Witness 模拟器",
+            "icon": "witness",
+            "desc": "致敬传奇解谜游戏The Witness",
+            "file": "witness"
+        }
+    ]
+}

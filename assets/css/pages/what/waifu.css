@@ -1,0 +1,47 @@
+body {
+    background-color: rgb(32, 32, 32);
+}
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+main b {
+    color: aliceblue;
+    font-size: 5vh;
+    margin: 5vh;
+}
+main .images {
+    z-index: 0;
+    width: 797px;
+    height: 1181px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-image: url("../../../../res/pages/what/body.png");
+}
+main .images .face {
+    z-index: 1;
+    display: none;
+    position: absolute;
+     /* js sets the pos */
+}
+main .images .hair {
+    z-index: 2;
+    position: absolute;
+    left: 285px;
+    top: 145px;
+}
+main .hider {
+    z-index: 3;
+    height: 8vh;
+    width: 100%;
+    margin-top: -8vh;
+    background-image: linear-gradient(to bottom, transparent, rgb(32, 32, 32));
+}
+main ::selection {
+    background-color: rgba(128, 128, 128, 0.75);
+}
+main .images ::selection {
+    background-color: transparent;
+}

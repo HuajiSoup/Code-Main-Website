@@ -1,0 +1,27 @@
+{
+    "intro_path": "https://storage.huaji-universe.top/products",
+    "file_path": "https://storage.huaji-universe.top/products",
+    "products": [
+        {
+            "file": "emojiwars",
+            "download": true,
+            "src": false,
+            "download_path": "emojiwars/EmojiWars.zip",
+            "src_path": ""
+        },
+        {
+            "file": "javaoneliner",
+            "download": false,
+            "src": true,
+            "download_path": "",
+            "src_path": "https://github.com/HuajiSoup/Java-One-Liner"
+        },
+        {
+            "file": "filesplitter",
+            "download": true,
+            "src": true,
+            "download_path": "filesplitter/FileSplitter.zip",
+            "src_path": "https://github.com/HuajiSoup/File-Splitter"
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "html_path":".",
+    "icon_path":"./res",
+    "icon_path_old":"./res/old",
+    "links":[
+        {
+            "title":"主站",
+            "file":"index",
+            "icon":"home"
+        },
+        {
+            "title":"产品",
+            "file":"products",
+            "icon":"download"
+        },
+        {
+            "title":"小工具",
+            "file":"things",
+            "icon":"hammer"
+        },
+        {
+            "title":"博客",
+            "file":"blogs",
+            "icon":"newspaper"
+        },
+        {
+            "title":"实验室",
+            "file":"lab",
+            "icon":"flask"
+        },
+        {
+            "title":"主站(旧)",
+            "file":"index_old",
+            "icon":"home"
+        }
+    ]
+}
