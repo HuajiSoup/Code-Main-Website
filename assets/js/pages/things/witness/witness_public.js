@@ -63,24 +63,24 @@ function routeCompleted(route) {
     if (route.length == 0) return [];
     let res = [[...route[0]], ];
     for (let i = 0; i < route.length-1; i++) {
-        if (route[i][0] != route[i+1][0]) {
-            if (route[i][0] < route[i+1][0]) {
-                for (let j = route[i][0]+1; j <= route[i+1][0]; j++) {
-                    res.push([j, route[i][1]]);
+        if (route[i][0] == route[i+1][0]) {
+            if (route[i][1] < route[i+1][1]) {
+                for (let y = route[i][1]+1; y <= route[i+1][1]; y++) {
+                    res.push([route[i][0], y]);
                 }
             } else {
-                for (let j = route[i][0]-1; j >= route[i+1][0]; j--) {
-                    res.push([j, route[i][1]]);
+                for (let y = route[i][1]-1; y >= route[i+1][1]; y--) {
+                    res.push([route[i][0], y]);
                 }
             }
         } else {
-            if (route[i][1] < route[i+1][1]) {
-                for (let j = route[i][1]+1; j <= route[i+1][1]; j++) {
-                    res.push([route[i][0], j]);
+            if (route[i][0] < route[i+1][0]) {
+                for (let x = route[i][0]+1; x <= route[i+1][0]; x++) {
+                    res.push([x, route[i][1]]);
                 }
             } else {
-                for (let j = route[i][1]-1; j >= route[i+1][1]; j--) {
-                    res.push([route[i][0], j]);
+                for (let x = route[i][0]-1; x >= route[i+1][0]; x--) {
+                    res.push([x, route[i][1]]);
                 }
             }
         }

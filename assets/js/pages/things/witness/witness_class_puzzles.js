@@ -8,10 +8,7 @@ import {
     themes
 } from "./witness_public.js";
 import { Point, Splitter, Teamer, Tetris, Passer, Remover, TETRIS_TYPE } from "./witness_class_elems.js";
-import { touchX, touchY, sliding, puzzleState, frame, routeCurPos } from "./witness.js"; // global changing
-
-const HORIZONAL = 0;
-const VERTICAL = 1;
+import { touchX, touchY, sliding, puzzleState, frame, routeCurPos} from "./witness.js"; // global changing
 
 const UNCOMPLETED = -2;
 const NEARCOMPLETED = -1;
@@ -161,28 +158,6 @@ class PuzzleManager {
             let ttrSize = pxr.sizeOf(ttrPxs);
             let ttrCount = pxr.count(ttrPxs);
             let ttrFrags = [ttrPxs, ];
-
-            // try clear tetris, [ABANDONED]
-            // let ttrClearPxs;
-            // if (ttrClearEnabled) {
-            //     ttrPxs = pxr.get(ttrPxs, -1, ttrSize[0]+1, -1, ttrSize[1]+1); // expand bound
-            //     ttrClearPxs = pxr.create(2, 2);
-            //     let clearAt = [randint(0, ttrSize[0]), randint(0, ttrSize[1])];
-            //     ttrClearPxs[0][0] = true;
-            //     pxr.forEach(ttrClearPxs, (x, y) => {
-            //         if (Math.random() < 0.25) ttrClearPxs[x][y] = true;
-            //     });
-            //     ttrClearPxs = pxr.isolate(ttrClearPxs)[0];
-            //     pxr.forEach(ttrClearPxs, (x, y) => {
-            //         ttrClearPxs[x][y] = ttrClearPxs[x][y] && !ttrPxs[clearAt[0]+x][clearAt[1]+y]
-            //     })
-            //     ttrPxs = pxr.or(ttrPxs, pxr.move(ttrClearPxs, clearAt[0], clearAt[1], true)); // merge
-            //     if (pxr.count(ttrClearPxs) > 0) {
-            //         ttrClearPxs = pxr.minized(ttrClearPxs);
-            //     } else {
-            //         ttrClearPxs = undefined;
-            //     }
-            // }
 
             // split tetris grid (biggest first)
             for (let _ = 0; _ < 16; _++) {
@@ -478,68 +453,6 @@ class PuzzleManager {
                 }
             }
         }
-
-        /* // ---------------------------------------------------------------------------
-
-        let ttrSorted = elems.tetris.filter((ttr) => ttr.tetrisType != TETRIS_TYPE.CLEAR)
-                        .sort((ttrA, ttrB) => pxr.count(ttrB.shape) - pxr.count(ttrA.shape));
-        let ttrClearSorted = elems.tetris.filter((ttr) => ttr.tetrisType == TETRIS_TYPE.CLEAR)
-                            .sort((ttrA, ttrB) => pxr.count(ttrB.shape) - pxr.count(ttrA.shape));
-        let ttrOfAreas = new Array(areas.length).fill(0).map(() => []);
-        let rotateables = new Array(areas.length).fill(0).map(() => []);
-        let ttrClearOfAreas = new Array(areas.length).fill(0).map(() => []);
-        for (const d of ttrSorted) {
-            let area = areaOf[d[0]];
-            ttrOfAreas[area].push(d[1]);
-            if (d[2] == 1) {
-                let indexCur = ttrOfAreas[area].length-1;
-                rotateables[area].push(indexCur);
-            }
-        }
-        for (const d of ttrClearSorted) {
-            let area = areaOf[d[0]];
-            ttrClearOfAreas[area].push(d[1]);
-        }
-        for (let a = 0; a < areas.length; a++) {
-            let partsOfArea = ttrOfAreas[a];
-            let rosOfArea = rotateables[a];
-            if (partsOfArea.length == 0) continue;
-            
-            let ttrArea = pxr.create(w-1, h-1);
-            for (const b of areas[a]) {
-                let p = i2p(b, w-1);
-                ttrArea[p[0]][p[1]] = true;
-            }
-            ttrArea = pxr.minized(ttrArea);
-            let ttrAreaSize = pxr.sizeOf(ttrArea);
-            let ttrAreaCount = pxr.count(ttrArea);
-            let partsCount = partsOfArea.reduce((pre, cur) => (pre+pxr.count(cur)), 0);
-            if (partsCount != ttrAreaCount) return FAILURE;
-
-            if (rosOfArea.length == 0) {
-                if (!tetrisFit(ttrArea, partsOfArea)) return FAILURE;
-            } else {
-                let rotateState = {};
-                rosOfArea.forEach((ttrIndex) => rotateState[ttrIndex] = 0);
-                let last = rosOfArea.slice(-1)[0];
-                while (rotateState[last] < 4) {
-                    if (tetrisFit(ttrArea, partsOfArea)) break;
-
-                    // simulate multi-FOR structure
-                    rotateState[rosOfArea[0]]++;
-                    partsOfArea[rosOfArea[0]] = pxr.rotated90(partsOfArea[rosOfArea[0]]);
-                    for (let i = 0; i < rosOfArea.length-1; i++) {
-                        if (rotateState[rosOfArea[i]] == 4) {
-                            rotateState[rosOfArea[i]] = 0;
-                            rotateState[rosOfArea[i+1]]++;
-                            partsOfArea[rosOfArea[i+1]] = pxr.rotated90(partsOfArea[rosOfArea[i+1]]);
-                        }
-                    }
-                }
-                if (rotateState[last] == 4) return FAILURE;
-            }
-        } */
-
         return SUCCESS;
     }
 }
@@ -553,7 +466,7 @@ class Puzzle {
     compSize;
     compWidth;
     compOrig;
-    compEndPos;
+    compMaxPos;
     compEndOffset;
     constructor(size, elems, themeId) {
         this.size = size;
@@ -567,16 +480,16 @@ class Puzzle {
         this.compWidth = Math.floor(Math.min(this.compStep * 0.25, this.compPnlSize * 0.033));
         this.compOrig = [Math.ceil((this.compPnlSize - this.compSize[0]) / 2), Math.ceil((this.compPnlSize - this.compSize[1]) / 2)];
         let endPos = i2p(this.elems.route[this.elems.route.length-1], this.size[0]);
-        this.compEndPos = [endPos[0]*this.compStep, endPos[1]*this.compStep];
+        this.compMaxPos = [endPos[0]*this.compStep, endPos[1]*this.compStep];
         this.compEndOffset = Math.min(this.compPnlSize*0.041, (this.compStep-this.compWidth)*0.82);
         if (endPos[0] == 0) {
-            this.compEndPos[0] -= this.compEndOffset;
+            this.compMaxPos[0] -= this.compEndOffset;
         } else if (endPos[0] == this.size[0]-1) {
-            this.compEndPos[0] += this.compEndOffset;
+            this.compMaxPos[0] += this.compEndOffset;
         } else if (endPos[1] == 0) {
-            this.compEndPos[1] -= this.compEndOffset;
+            this.compMaxPos[1] -= this.compEndOffset;
         } else if (endPos[1] == this.size[1]-1) {
-            this.compEndPos[1] += this.compEndOffset;
+            this.compMaxPos[1] += this.compEndOffset;
         }
     }
     check(route) {
@@ -702,7 +615,7 @@ class Puzzle {
             if (frame < 60) {
                 ctx.strokeStyle = `rgba(255, 255, 255, ${(60-frame)/60})`;
                 ctx.lineWidth = 2;
-                ctx.arc(this.compEndPos[0], this.compEndPos[1], frame * 0.4, 0, 6.29);
+                ctx.arc(this.compMaxPos[0], this.compMaxPos[1], frame * 0.4, 0, 6.29);
                 ctx.stroke();
             }
             ctx.globalCompositeOperation = "source-atop";

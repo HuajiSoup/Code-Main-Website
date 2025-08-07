@@ -2,9 +2,11 @@
 import {clamp, randint, arrayFilled, offsetEq, arrayEq} from "../../../../../lib/huaji-query.js";
 import {i2p, getExtPos, p2i, routeCompleted, themes} from "./witness_public.js";
 import {PuzzleManager, Puzzle} from "./witness_class_puzzles.js";
+import { cursorMove, cursorInit} from "./witness_cursor.js";
 
+const CROSSING  = -1;
 const HORIZONAL = 0;
-const VERTICAL = 1;
+const VERTICAL  = 1;
 
 const UNCOMPLETED = -2;
 const NEARCOMPLETED = -1;
@@ -15,6 +17,7 @@ var sliding = false;
 var routeCurPos = [];
 var touchX;
 var touchY;
+var touch;
 var puzzleState = UNCOMPLETED;
 var frame = 0;
 var puzzles = [];
@@ -51,9 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const MODE_SUBMIT = 0;
     const MODE_NEW_GAME = 1;
 
-    let size, compOrig, compStep, compSize, compPnlSize, elems, beginPos, endPos, compBeginPos, compEndPos, compEndOffset;
-    let touchMark, touchMarkAt, touchDirect;
-    let lineWalls = [], hasLineCuts = [[], []];
+    let size, compOrig, compStep, compSize, compPnlSize, elems, beginPos, endPos, compBeginPos, compMaxPos;
 
     function resizeCanvas(canvas, box) {
         canvas.width = box.clientWidth;
@@ -61,111 +62,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     function puzzleInit(pzl) {
         pzl.resize(layers);
-        ({size, compOrig, compStep, compSize, compPnlSize, compEndPos, compEndOffset, elems} = pzl);
+        ({size, compOrig, compStep, compSize, compPnlSize, compMaxPos, elems} = pzl);
         beginPos = i2p(elems.route[0], size[0]);
         endPos = i2p(elems.route[elems.route.length-1], size[0]);
         compBeginPos = [beginPos[0]*compStep, beginPos[1]*compStep];
         routeCurPos = [];
-        hasLineCuts = [new Array(size[1]), new Array(size[0])];
-        for (const l of hasLineCuts) {
-            for (let i = 0; i < l.length; i++) l[i] = [];
-        }
-        for (const n of elems.cut) {
-            let pos = getExtPos(n, size[0], size[1]);
-            if (Number.isInteger(pos[0])) {
-                hasLineCuts[VERTICAL][pos[0]].push(Math.floor(pos[1]));
-            } else {
-                hasLineCuts[HORIZONAL][pos[1]].push(Math.floor(pos[0]));
-            }
-        }
     }
-    function cursorMove(ex, ey) {
-        // triggered only when moved.
-        // GREATLY need GREAT improve
-        let touchMarkLast = touchMark;
-        let posLast = routeCurPos[routeCurPos.length - 1];
-        let touchPos = [Math.round(touchX / compStep), Math.round(touchY / compStep)]; // multiple threads considered
-        
-        let offsetX = ex - compOrig[0];
-        let offsetY = ey - compOrig[1];
-        if (touchPos[0] == endPos[0] && touchPos[1] == endPos[1]) {
-            offsetX = clamp(-compEndOffset, ex - compOrig[0], compSize[0]+compEndOffset);
-            offsetY = clamp(-compEndOffset, ey - compOrig[1], compSize[1]+compEndOffset);
-            puzzleState = (touchX == compEndPos[0] && touchY == compEndPos[1]) ? NEARCOMPLETED : UNCOMPLETED;
-        } else {
-            offsetX = clamp(0, offsetX, compSize[0]);
-            offsetY = clamp(0, offsetY, compSize[1]);
-        }
-        if (lineWalls[p2i(touchPos, size[0])]) {
-            // gaps
-            let compTouchPos = [touchPos[0]*compStep, touchPos[1]*compStep];
-            if (touchX < compTouchPos[0]) {
-                offsetX = Math.min(offsetX, compTouchPos[0]-20);
-            } else if (touchX > compTouchPos[0]) {
-                offsetX = Math.max(offsetX, compTouchPos[0]+20);
-            } else if (touchY < compTouchPos[1]) {
-                offsetY = Math.min(offsetY, compTouchPos[1]-20);
-            } else if (touchY > compTouchPos[1]) {
-                offsetY = Math.max(offsetY, compTouchPos[1]+20);
-            }
-        }
 
-        let touchXPre = touchX; // restrict by
-        let touchYPre = touchY;
-        if (touchDirect == VERTICAL) {
-            for (const n of hasLineCuts[1][touchPos[0]]) {
-                if (touchY < (n+0.5)*compStep) {
-                    offsetY = Math.min(offsetY, (n+0.35)*compStep-10);
-                } else {
-                    offsetY = Math.max(offsetY, (n+0.75)*compStep+10);
-                }
-            }
-            touchYPre += clamp(-20, offsetY - touchY, 20);
-            touchXPre = posLast[0] * compStep;
-        } else {
-            for (const n of hasLineCuts[0][touchPos[1]]) {
-                if (touchX < (n+0.5)*compStep) {
-                    offsetX = Math.min(offsetX, (n+0.35)*compStep-10);
-                } else {
-                    offsetX = Math.max(offsetX, (n+0.75)*compStep+10);
-                }
-            }
-            touchXPre += clamp(-20, offsetX - touchX, 20);
-            touchYPre = posLast[1] * compStep;
-        }
-        touchX = touchXPre;
-        touchY = touchYPre;
-        
-        touchMark = (offsetEq((touchX+10) % compStep, 10, 10) && offsetEq((touchY+10) % compStep, 10, 10)); // at corner
-        if (touchMark) {
-            if (!touchMarkLast) {
-                touchMarkAt = [...touchPos];
-                if (touchPos[0] != posLast[0] || touchPos[1] != posLast[1]) {
-                    routeCurPos.push(touchPos);
-                    lineWalls = lineWalls.fill(0);
-                    let lineWallsPos = routeCompleted(routeCurPos.slice(0, -1));
-                    for (const p of lineWallsPos) lineWalls[p2i(p, size[0])] = 1;
-                }
-            }
-            touchMark &&= (touchPos[0] == touchMarkAt[0] && touchPos[1] == touchMarkAt[1]); // pos leap!! !!
-
-            if (offsetEq(offsetX, posLast[0]*compStep, 10)) {
-                touchDirect = VERTICAL;
-            } else if (offsetEq(offsetY, posLast[1]*compStep, 10)) {
-                touchDirect = HORIZONAL;
-            }
-        }
-
-        if (!touchMark && touchMarkLast && routeCurPos.length > 1) {
-            let touchDirectLast = routeCurPos[routeCurPos.length - 2][1] == posLast[1] ? HORIZONAL : VERTICAL;
-            if (touchDirect == touchDirectLast) {
-                routeCurPos.pop();
-                lineWalls = lineWalls.fill(0);
-                let lineWallsPos = routeCompleted(routeCurPos.slice(0, -1));
-                for (const p of lineWallsPos) lineWalls[p2i(p, size[0])] = 1;
-            }
-        }
-    }
     function layersClickOperate(mode, ex, ey) {
         if (mode == MODE_NEW_GAME) {
             let offsetX = ex - compOrig[0];
@@ -174,29 +77,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 // hit on begin pt, then
                 touchX = beginPos[0]*compStep; 
                 touchY = beginPos[1]*compStep;
-                touchMark = true;
-                touchMarkAt = beginPos;
-                touchDirect = HORIZONAL; // random default :)
+                touch = [touchX, touchY];
                 routeCurPos = [beginPos];
-                lineWalls = new Array(size[0] * size[1]);
                 puzzleState = UNCOMPLETED;
                 settingsDisability = Array.from(allSettings).map(setting => [setting, setting.disabled]);
                 allSettings.forEach(s => (s.disabled = true));
+                cursorInit(puzzles[puzzleCur], touch, routeCurPos);
                 sliding = true;
             }
         } else if (mode == MODE_SUBMIT) {
-            if (touchX == compEndPos[0] && touchY == compEndPos[1]) {
-                if (!arrayEq(routeCurPos[routeCurPos.length-1], endPos)) routeCurPos.push(endPos);
+            if (touchX == compMaxPos[0] && touchY == compMaxPos[1]) {
+                if (!arrayEq(routeCurPos.at(-1), endPos)) routeCurPos.push(endPos);
                 routeCurPos = routeCompleted(routeCurPos);
-                // console.log("routeCurPos: %o", routeCurPos);
                 let route = [];
                 routeCurPos.forEach(p => route.push(p2i(p, puzzles[puzzleCur].size[0])) );
                 puzzleState = puzzles[puzzleCur].check(route);
             }
-            touchMark = false;
-            touchMarkAt = null;
-            touchDirect = null;
-            lineWalls = [];
+            // touchDirect = undefined;
             settingsDisability.forEach(sd => sd[0].disabled = sd[1]);
             sliding = false;
         }
@@ -220,6 +117,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (sliding) {
                 e.preventDefault();
                 cursorMove(e.targetTouches[0].pageX - layerLeft, e.targetTouches[0].pageY - layerTop);
+                touchX = touch[0];
+                touchY = touch[1];
             }
         }, true);
     } else {
@@ -233,7 +132,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
         layers.addEventListener("mousemove", (e) => {
-            if (sliding) cursorMove(e.offsetX, e.offsetY);
+            if (sliding) {
+                cursorMove(e.offsetX, e.offsetY);
+                touchX = touch[0];
+                touchY = touch[1];
+            }
         }, true);
     }
 
@@ -256,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
         puzzleInit(puzzles[puzzleCur]);
         puzzles[puzzleCur].drawPuzzle(ctxPanel);
     });
+    
     panelBox.querySelector("input#last-pzl").addEventListener("click", () => {
         if (puzzleCur >= 1) {
             if (--puzzleCur == 0) panelBox.querySelector("input#last-pzl").disabled = true;
@@ -264,12 +168,14 @@ document.addEventListener("DOMContentLoaded", () => {
             puzzles[puzzleCur].drawPuzzle(ctxPanel);
         }
     });
+
     panelBox.querySelector("input#check-ans").addEventListener("click", () => {
         routeCurPos = [];
         puzzles[puzzleCur].elems.route.forEach(n => routeCurPos.push(i2p(n, size[0])));
-        [touchX, touchY] = compEndPos;
+        [touchX, touchY] = compMaxPos;
         puzzleState = SUCCESS;
     });
+
     window.addEventListener("resize", () => {
         resizeCanvas(layerPanel, layers);
         resizeCanvas(layerLine, layers);
@@ -278,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
             puzzles[puzzleCur].drawPuzzle(ctxPanel);
         }
     });
+    
     option("tetris").addEventListener("click", () => {
         option("tetris-rotate").disabled = option("tetris-clear").disabled = !option("tetris").checked;
     });
