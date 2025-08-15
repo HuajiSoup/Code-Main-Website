@@ -4,10 +4,10 @@ import {
 import {pixeler as pxr} from "../../../../../lib/pixeler.js";
 
 import { 
-    i2p, getExtPos, p2i, gridToBlock, blockToGrid, pointsOfArea, indexBtw, getBoundIndex, routeGrow, getAreasSplitByRoute,
+    i2p, i2pExt, p2i, gridToBlock, blockToGrid, pointsOfArea, indexBtw, getBoundIndex, routeGrow, getAreasSplitByRoute,
     themes
 } from "./witness_public.js";
-import { Point, Splitter, Teamer, Tetris, Passer, Remover, TETRIS_TYPE } from "./witness_class_elems.js";
+import { Cut, Point, Splitter, Teamer, Tetris, Passer, Remover, TETRIS_TYPE } from "./witness_class_elems.js";
 import { touchX, touchY, sliding, puzzleState, frame, routeCurPos} from "./witness.js"; // global changing
 
 const UNCOMPLETED = -2;
@@ -20,7 +20,7 @@ function getRoutePass(size, route) {
     let [w, h] = [...size];
     let routePass = (new Array((w-1)*(h-1))).fill(0);
     for (let i = 0; i < route.length-1; i++) {
-        let stepPos = getExtPos(indexBtw(route[i], route[i+1], w, h), w, h);
+        let stepPos = i2pExt(indexBtw(route[i], route[i+1], w, h), w, h);
         let cornerPos = [Math.floor(stepPos[0]), Math.floor(stepPos[1])];
         if (Number.isInteger(stepPos[0])) {
             if (stepPos[0] != 0) routePass[p2i([cornerPos[0]-1, cornerPos[1]], w-1)] += 1; // left
@@ -71,13 +71,14 @@ class PuzzleManager {
         if (route) {
             this.route = [...route];
         } else {
+            // create random route as default
             let begin = p2i([randint(0, size[0]-1), randint(0, size[1]-1)], size[0]);
             this.route = [begin];
             let routeMinLen = Math.min(5 + randint(-3, 3), size[0] + size[1] - 1);
             routeGrow(this.route, size, routeMinLen);
             routeGrow(this.route.reverse(), size);
-            let finalPos = i2p(this.route[this.route.length-1], size[0]);
-            if (finalPos[0] != 0 && finalPos[0] != size[0]-1 && finalPos[1] != 0 && finalPos[1] != size[1]-1) this.route.reverse();
+            let endPos = i2p(this.route.at(-1), size[0]);
+            if (endPos[0] != 0 && endPos[0] != size[0]-1 && endPos[1] != 0 && endPos[1] != size[1]-1) this.route.reverse();
         }
         this.extRoute = [...this.route];
         for (let i = this.extRoute.length-1; i > 0; i--) {
@@ -130,7 +131,7 @@ class PuzzleManager {
             let numCut = randint(0, Math.min(12, (maxIndex - w * h - extRoute.length)/2));
             for (let _ = 0; _ < numCut; _++) {
                 let cutAt = randint(w * h, maxIndex-1);
-                if (!extRoute.includes(cutAt)) elems.cut.push(cutAt);
+                if (!extRoute.includes(cutAt)) elems.cut.push(new Cut(cutAt));
             }
         }
         // point REFIXED
@@ -271,7 +272,8 @@ class PuzzleManager {
                 switch (removedElemName) {
                     case "point":
                         let avlPoints = pointsOfArea(areas[removerAtArea], w, h);
-                        [].concat(extRoute, elems.cut).forEach(point => avlPoints.delete(point));
+                        extRoute.forEach(point => avlPoints.delete(point));
+                        elems.cut.forEach(cut => avlPoints.delete(cut.index));
                         if (avlPoints.size > 0) {
                             elems.point.push(new Point(randElem(Array.from(avlPoints))));
                             regElem(newRemover);
@@ -338,11 +340,10 @@ class PuzzleManager {
             let removablePoints = Array.from(pointsOfArea(areas[area], w, h)).filter(n => !extRoute.includes(n));
             elemsOfArea.push(...(editedElems.point.filter(pt => removablePoints.includes(pt.index)) ));
             for (const pzlName in editedElems) {
-                if (pzlName != "point") {
-                    for (const d of editedElems[pzlName]) {
-                        if (areaOf[d.index] == area) {
-                            elemsOfArea.push(d);
-                        }
+                if (pzlName == "point" || pzlName == "cut" || pzlName == "route") continue;
+                for (const d of editedElems[pzlName]) {
+                    if (areaOf[d.index] == area) {
+                        elemsOfArea.push(d);
                     }
                 }
             }
@@ -466,7 +467,7 @@ class Puzzle {
     compSize;
     compWidth;
     compOrig;
-    compMaxPos;
+    compEndPos;
     compEndOffset;
     constructor(size, elems, themeId) {
         this.size = size;
@@ -474,22 +475,22 @@ class Puzzle {
         this.theme = themes[themeId];
     }
     resize(panel) {
-        this.compPnlSize = panel.clientWidth; // = panel.clientHeight
+        this.compPnlSize = panel.clientWidth; // = panel.clientHeight (square)
         this.compStep = Math.floor(Math.min(this.compPnlSize / (this.size[0]-1), this.compPnlSize / (this.size[1]-1)) * 0.8);
         this.compSize = [(this.size[0]-1) * this.compStep, (this.size[1]-1) * this.compStep];
         this.compWidth = Math.floor(Math.min(this.compStep * 0.25, this.compPnlSize * 0.033));
         this.compOrig = [Math.ceil((this.compPnlSize - this.compSize[0]) / 2), Math.ceil((this.compPnlSize - this.compSize[1]) / 2)];
-        let endPos = i2p(this.elems.route[this.elems.route.length-1], this.size[0]);
-        this.compMaxPos = [endPos[0]*this.compStep, endPos[1]*this.compStep];
+        let endPos = i2p(this.elems.route.at(-1), this.size[0]);
+        this.compEndPos = [endPos[0]*this.compStep, endPos[1]*this.compStep];
         this.compEndOffset = Math.min(this.compPnlSize*0.041, (this.compStep-this.compWidth)*0.82);
         if (endPos[0] == 0) {
-            this.compMaxPos[0] -= this.compEndOffset;
+            this.compEndPos[0] -= this.compEndOffset;
         } else if (endPos[0] == this.size[0]-1) {
-            this.compMaxPos[0] += this.compEndOffset;
+            this.compEndPos[0] += this.compEndOffset;
         } else if (endPos[1] == 0) {
-            this.compMaxPos[1] -= this.compEndOffset;
+            this.compEndPos[1] -= this.compEndOffset;
         } else if (endPos[1] == this.size[1]-1) {
-            this.compMaxPos[1] += this.compEndOffset;
+            this.compEndPos[1] += this.compEndOffset;
         }
     }
     check(route) {
@@ -499,7 +500,7 @@ class Puzzle {
     }
     drawPuzzle(ctx) {
         let beginPos = i2p(this.elems.route[0], this.size[0]);
-        let endPos = i2p(this.elems.route[this.elems.route.length-1], this.size[0]);
+        let endPos = i2p(this.elems.route.at(-1), this.size[0]);
 
         let layerBg = document.querySelector(".canvas-layers .layer-bg");
         layerBg.style["background-color"] = this.theme.bgInner;
@@ -551,36 +552,33 @@ class Puzzle {
         ctx.stroke();
         ctx.restore();
 
-        // cut
-        this.elems.cut.forEach(n => {
-            let p = getExtPos(n, this.size[0], this.size[1]);
-            ctx.clearRect((p[0]-0.15)*this.compStep, (p[1]-0.15)*this.compStep, 0.3*this.compStep, 0.3*this.compStep);
-        })
-        // point
+        // point & cut
+        let allLineElems = [].concat(
+            this.elems.point,
+            this.elems.cut
+        );
         ctx.lineWidth = 0;
         ctx.fillStyle = this.theme.point;
-        this.elems.point.forEach(d => {
-            let p = getExtPos(d.index, this.size[0], this.size[1]);
-            d.draw(ctx, p[0]*this.compStep, p[1]*this.compStep, this.compWidth*0.5);
-        });
+        for (const elem of allLineElems) {
+            let p = i2pExt(elem.index, ...this.size);
+            elem.draw(ctx, p[0]*this.compStep, p[1]*this.compStep, this.compWidth*0.5);
+        }
 
         ctx.save();
         ctx.translate(this.compStep * 0.5, this.compStep * 0.5);
-        // pzlOthers
+        // others
         let allBlockElems = [].concat(
-            this.elems.splitter, 
-            this.elems.teamer, 
-            this.elems.passer, 
+            this.elems.splitter,
+            this.elems.teamer,
+            this.elems.passer,
             this.elems.tetris,
             this.elems.remover
         );
         let elemRad = Math.min(this.compPnlSize*0.03, (this.compStep-this.compWidth)*0.48);
         for (const elem of allBlockElems) {
             const pos = i2p(elem.index, this.size[0] - 1);
-            const x = pos[0] * this.compStep;
-            const y = pos[1] * this.compStep;
             ctx.fillStyle = ctx.strokeStyle = (elem.color == -1 ? this.theme[elem.id] : this.theme.splitter[elem.color]);
-            elem.draw(ctx, x, y, elemRad);
+            elem.draw(ctx, pos[0] * this.compStep, pos[1] * this.compStep, elemRad);
         }
 
         ctx.restore();
@@ -615,7 +613,7 @@ class Puzzle {
             if (frame < 60) {
                 ctx.strokeStyle = `rgba(255, 255, 255, ${(60-frame)/60})`;
                 ctx.lineWidth = 2;
-                ctx.arc(this.compMaxPos[0], this.compMaxPos[1], frame * 0.4, 0, 6.29);
+                ctx.arc(this.compEndPos[0], this.compEndPos[1], frame * 0.4, 0, 6.29);
                 ctx.stroke();
             }
             ctx.globalCompositeOperation = "source-atop";

@@ -13,7 +13,7 @@ const SUCCESS = 1;
 function getPos(n, w) {
     return [n % w, Math.floor(n / w)];
 }
-function getExtPos(n, w, h) {
+function i2pExt(n, w, h) {
     // just for graphing points
     let en = n - w*h;
     if (en < 0) {
@@ -115,7 +115,7 @@ function areaSplitByRoute(size, route) {
     for (let i = 0; i < route.length-1; i++) {
         const stepCur = route[i];
         const stepNext = route[i+1];
-        let stepPos = getExtPos(indexBtw(stepCur, stepNext, w, h), w, h);
+        let stepPos = i2pExt(indexBtw(stepCur, stepNext, w, h), w, h);
         if (Number.isInteger(stepPos[0])) {
             if (stepPos[0] != w-1) leftRouted.push( getIndex( [stepPos[0], Math.floor(stepPos[1])] , w-1) );
         } else {
@@ -159,7 +159,7 @@ function getRoutePass(size, route) {
     let [w, h] = [...size];
     let routePass = (new Array((w-1)*(h-1))).fill(0);
     for (let i = 0; i < route.length-1; i++) {
-        let stepPos = getExtPos(indexBtw(route[i], route[i+1], w, h), w, h);
+        let stepPos = i2pExt(indexBtw(route[i], route[i+1], w, h), w, h);
         let cornerPos = [Math.floor(stepPos[0]), Math.floor(stepPos[1])];
         if (Number.isInteger(stepPos[0])) {
             if (stepPos[0] != 0) routePass[getIndex([cornerPos[0]-1, cornerPos[1]], w-1)] += 1; // left
@@ -718,7 +718,7 @@ class Puzzle {
         this.compSize = [(this.size[0]-1) * this.compStep, (this.size[1]-1) * this.compStep];
         this.compWidth = Math.floor(Math.min(this.compStep * 0.25, this.compPnlSize * 0.033));
         this.compOrig = [Math.ceil((this.compPnlSize - this.compSize[0]) / 2), Math.ceil((this.compPnlSize - this.compSize[1]) / 2)];
-        let endPos = getPos(this.elems.route[this.elems.route.length-1], this.size[0]);
+        let endPos = getPos(this.elems.route.at(-1), this.size[0]);
         this.compEndPos = [endPos[0]*this.compStep, endPos[1]*this.compStep];
         this.compEndOffset = Math.min(this.compPnlSize*0.041, (this.compStep-this.compWidth)*0.82);
         if (endPos[0] == 0) {
@@ -738,7 +738,7 @@ class Puzzle {
     }
     drawPuzzle(ctx) {
         let beginPos = getPos(this.elems.route[0], this.size[0]);
-        let endPos = getPos(this.elems.route[this.elems.route.length-1], this.size[0]);
+        let endPos = getPos(this.elems.route.at(-1), this.size[0]);
 
         let layerBg = document.querySelector(".canvas-layers .layer-bg");
         layerBg.style["background-color"] = this.theme.bgInner;
@@ -792,14 +792,14 @@ class Puzzle {
 
         // pzlCut
         this.elems.pzlCut.forEach(n => {
-            let p = getExtPos(n, this.size[0], this.size[1]);
+            let p = i2pExt(n, this.size[0], this.size[1]);
             ctx.clearRect((p[0]-0.15)*this.compStep, (p[1]-0.15)*this.compStep, 0.3*this.compStep, 0.3*this.compStep);
         })
         // pzlPoint
         ctx.lineWidth = 0;
         ctx.fillStyle = this.theme.point;
         this.elems.pzlPoint.forEach(n => {
-            let p = getExtPos(n, this.size[0], this.size[1]);
+            let p = i2pExt(n, this.size[0], this.size[1]);
             drawGeo.drawHexagon(ctx, p[0]*this.compStep, p[1]*this.compStep, this.compWidth*0.5);
         });
 
@@ -920,4 +920,4 @@ class Puzzle {
 }
 
 export {PuzzleManager, Puzzle};
-export {themes, getPos, getExtPos, getIndex};
+export {themes, getPos, i2pExt, getIndex};

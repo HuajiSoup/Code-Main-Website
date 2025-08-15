@@ -66,7 +66,17 @@ class WitnessElem {
         this.index = index;
         this.color = colorName;
     }
-    draw() {}
+    draw(ctx, x, y, r0) {}
+}
+
+class Cut extends WitnessElem {
+    id = "cut";
+    constructor(index) {
+        super(index);
+    }
+    draw(ctx, x, y, r0) {
+        ctx.clearRect(x - r0*1.2, y - r0*1.2, r0*2.4, r0*2.4);
+    }
 }
 
 class Point extends WitnessElem {
@@ -122,8 +132,9 @@ class Tetris extends WitnessElem {
         ctx.lineWidth = r * 0.133;
 
         let size = pxr.sizeOf(this.shape);
-        ctx.translate(x - r * (size[0]-1) / 2, y - r * (size[1]-1) / 2);
+        ctx.translate(x, y);
         if (this.tetrisType == TETRIS_TYPE.ROTATE) ctx.rotate(-0.4);
+        ctx.translate(- r * (size[0]-1) / 2, - r * (size[1]-1) / 2);
         for (let x = 0; x < size[0]; x++) {
             for (let y = 0; y < size[1]; y++) {
                 if (this.shape[x][y]) {
@@ -170,5 +181,5 @@ class Remover extends WitnessElem {
     draw = drawGeo.drawClover;
 }
 
-export {Point, Splitter, Teamer, Tetris, Passer, Remover}
+export {WitnessElem, Cut, Point, Splitter, Teamer, Tetris, Passer, Remover}
 export {TETRIS_TYPE}

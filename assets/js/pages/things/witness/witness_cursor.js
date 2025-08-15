@@ -1,5 +1,5 @@
 import { clamp, offsetEq, arrayEq } from "../../../../../lib/huaji-query.js";
-import { getExtPos, routeCompleted } from "./witness_public.js";
+import { i2pExt, i2p, routeCompleted } from "./witness_public.js";
 
 var touchDirect;
 var lineCut;
@@ -10,8 +10,8 @@ const CROSSING  = -1;
 const HORIZONAL = 0;
 const VERTICAL  = 1;
 
-var size, compOrig, compSize, compStep, route;
-var touch;
+var size, compOrig, compSize, compStep, compEndOffset;
+var route, touch, endPos;
 
 function posListToCutList(posList) {
     return posList.reduce((res, pos) => {
@@ -36,19 +36,32 @@ function cutClamp(attempt, ranger, cutList, offset=15) {
     return res;
 }
 export function cursorInit(puzzle, touchPos, routeCurPos) {
-    ({size, compOrig, compSize, compStep, elems:{cut: pzlCut}} = puzzle);
+    let elems;
+    ({size, compOrig, compSize, compStep, compEndOffset, elems: elems} = puzzle);
     route = routeCurPos; // message transfer
     touch = touchPos;
     touchDirect = HORIZONAL; // random default :)
-    pzlCut = pzlCut.map(n => getExtPos(n, size[0], size[1]));
+    pzlCut = elems.cut.map(cut => i2pExt(cut.index, ...size));
+    console.log(pzlCut);
+    
+    endPos = i2p(elems.route.at(-1), size[0]);
     cutList = posListToCutList([]);
+    console.log(size);
+    
+    // console.log(cutList);
 }
 export function cursorMove(ex, ey) {
     // triggered only when moved.
-    let offsetX = clamp(0, ex-compOrig[0], compSize[0]);
-    let offsetY = clamp(0, ey-compOrig[1], compSize[1]);
     let touchXposNear = Math.round(touch[0] / compStep);
     let touchYposNear = Math.round(touch[1] / compStep);
+    let offsetX, offsetY;
+    if (touchXposNear == endPos[0] && touchYposNear == endPos[1]) {
+        offsetX = clamp(-compEndOffset, ex-compOrig[0], compSize[0]+compEndOffset);
+        offsetY = clamp(-compEndOffset, ey-compOrig[1], compSize[1]+compEndOffset);
+    } else {
+        offsetX = clamp(0, ex-compOrig[0], compSize[0]);
+        offsetY = clamp(0, ey-compOrig[1], compSize[1]);
+    }
     offsetX = cutClamp(offsetX, touch[0], cutList[HORIZONAL][touchYposNear]);
     offsetY = cutClamp(offsetY, touch[1], cutList[VERTICAL][touchXposNear]);
 

@@ -3,7 +3,7 @@ import { randint, randElem, arrayEq, arrayFilled, deepCopy, removeFrom, ease } f
 function i2p(n, w) {
     return [n % w, Math.floor(n / w)];
 }
-function getExtPos(n, w, h) {
+function i2pExt(n, w, h) {
     // just for graphing points
     let en = n - w*h;
     if (en < 0) {
@@ -16,6 +16,14 @@ function getExtPos(n, w, h) {
 }
 function p2i(pos, w) {
     return pos[1]*w + pos[0];
+}
+function p2iExt(pos, w, h) {
+    // also just for graphing points
+    let xf = Math.floor(pos[0]);
+    let xc = Math.ceil(pos[0]);
+    let yf = Math.floor(pos[1]);
+    let yc = Math.ceil(pos[1]);
+    return (xf == xc && yf == yc) ? p2i(pos, w) : indexBtw(p2i([xf, yf], w), p2i([xc, yc], w), w, h);
 }
 function gridToBlock(gridIndex, w) {
     // right down block. grid[w]
@@ -138,7 +146,7 @@ function getAreasSplitByRoute(size, route) {
     for (let i = 0; i < route.length-1; i++) {
         const stepCur = route[i];
         const stepNext = route[i+1];
-        let stepPos = getExtPos(indexBtw(stepCur, stepNext, w, h), w, h);
+        let stepPos = i2pExt(indexBtw(stepCur, stepNext, w, h), w, h);
         if (Number.isInteger(stepPos[0])) {
             if (stepPos[0] != w-1) leftRouted.push( p2i( [stepPos[0], Math.floor(stepPos[1])] , w-1) );
         } else {
@@ -191,5 +199,5 @@ fetch("../../assets/js/pages/things/witness/themes.json")
         }
     }).catch(err => console.error(err));
 
-export {i2p, getExtPos, p2i, gridToBlock, blockToGrid, includesPos, pointsOfArea, indexBtw, getBoundIndex, routeCompleted, routeGrow, getAreasSplitByRoute}
+export {i2p, i2pExt, p2i, p2iExt, gridToBlock, blockToGrid, includesPos, pointsOfArea, indexBtw, getBoundIndex, routeCompleted, routeGrow, getAreasSplitByRoute}
 export {themes}

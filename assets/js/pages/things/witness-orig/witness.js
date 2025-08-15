@@ -1,6 +1,6 @@
 // main
 import {clamp, randint, arrayFilled, offsetEq, arrayEq} from "../../../../../lib/huaji-query.js";
-import {PuzzleManager, Puzzle, themes, getPos, getExtPos, getIndex} from "./witness_class.js";
+import {PuzzleManager, Puzzle, themes, getPos, i2pExt, getIndex} from "./witness_class.js";
 
 const HORIZONAL = 0;
 const VERTICAL = 1;
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
             for (let i = 0; i < l.length; i++) l[i] = [];
         }
         for (const n of elems.pzlCut) {
-            let pos = getExtPos(n, size[0], size[1]);
+            let pos = i2pExt(n, size[0], size[1]);
             if (Number.isInteger(pos[0])) {
                 hasLineCuts[VERTICAL][pos[0]].push(Math.floor(pos[1]));
             } else {
