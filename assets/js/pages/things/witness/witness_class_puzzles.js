@@ -228,7 +228,7 @@ class PuzzleManager {
         let colorOfArea = new Array(areas.length).fill(-1); // if splitter is not enabled, then theres no restriction.
         if (option("splitter").checked) {
             let randomColorConfusor = randint(0, 2);
-            colorOfArea = areaIndexList.map(index => (index + randomColorConfusor) % 3);
+            colorOfArea = areaIndexList.map((value, index) => (index + randomColorConfusor) % 3);
 
             let numSplitters = randint(3, (w-1)*(h-1)/5);
             for (let _ = 0; _ < numSplitters; _++) {
@@ -249,6 +249,8 @@ class PuzzleManager {
                     if (i == colorOfArea[area]) continue;
                     if (areas[area].size < 2) break; // no any more
                     let teamersAt = randElems(areas[area], 2);
+                    if (teamersAt.some(b => (elemOfBlock[b]?.id == "teamer" || elemOfBlock[b]?.id == "splitter"))) continue;
+
                     for (let j = 0; j < 2; j++) {
                         const teamerAt = teamersAt[j];
                         if (!elemOfBlock[teamerAt]) {

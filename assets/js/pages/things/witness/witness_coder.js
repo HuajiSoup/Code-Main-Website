@@ -31,9 +31,8 @@ function encode(size, elems) {
                     for (let x = 0; x < elem.shape.length; x++) {
                         shape += elem.shape[x][y] ? "1" : "0";
                     }
-                    shape += "/";
+                    shape += "|";
                 }
-                shape = shape.slice(0, -1);
                 codes.push(`tetris: ${elem.index}, ${elem.tetrisType}, ${shape}, ${elem.color}`);
                 break;
             case "remover":
@@ -80,7 +79,9 @@ function decode(code) {
                 elems.passer.push(new Passer(...paras));
                 break;
             case "tetris":
-                let shapeList = paras[2].split("/");
+                let shapeList = paras[2].split("|");
+                if (!shapeList.at(-1)) shapeList.splice(-1, 1);
+                
                 let [xh, yh] = [shapeList[0].length, shapeList.length];
                 let shape = pxr.create(xh, yh);
                 for (let y = 0; y < yh; y++) {

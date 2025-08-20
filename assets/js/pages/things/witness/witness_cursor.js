@@ -42,12 +42,8 @@ export function cursorInit(puzzle, touchPos, routeCurPos) {
     touch = touchPos;
     touchDirect = HORIZONAL; // random default :)
     pzlCut = elems.cut.map(cut => i2pExt(cut.index, ...size));
-    console.log(pzlCut);
-    
     endPos = i2p(elems.route.at(-1), size[0]);
     cutList = posListToCutList([]);
-    console.log(size);
-    
     // console.log(cutList);
 }
 export function cursorMove(ex, ey) {

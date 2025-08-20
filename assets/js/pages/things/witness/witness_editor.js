@@ -309,7 +309,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (grid[0] % 2 == 0 || grid[1] % 2 == 0) {
                 let del = p2iExt([grid[0]/2, grid[1]/2], ...size);
                 for (const pzlName of ["point", "cut"]) {
-                    console.log(pzlName);
                     let delIndex = puzzle.elems[pzlName].findIndex((elem) => (elem.index == del));
                     if (delIndex >= 0) {
                         puzzle.elems[pzlName].splice(delIndex, 1);
