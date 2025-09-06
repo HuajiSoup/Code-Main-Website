@@ -4,7 +4,7 @@
 body {
     overflow: hidden;
     background-color: #202020;
-    background: url("../../../../res/pages/things/witness-bg-1.jpg") center / cover no-repeat fixed;
+    background: url("../../../../res/pages/things/witness-bg-2.jpg") center / cover no-repeat fixed;
 }
 main {
     width: 100vw;
@@ -141,7 +141,7 @@ textarea.puzzle-coder {
         overflow: unset;
     }
     main {
-        flex-direction: column;
+        flex-direction: column-reverse;
         height: unset;
     }
     .box#panel-box {

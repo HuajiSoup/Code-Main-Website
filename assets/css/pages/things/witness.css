@@ -119,7 +119,7 @@ p#error-shower {
         overflow: unset;
     }
     main {
-        flex-direction: column;
+        flex-direction: column-reverse;
         height: unset;
     }
     .box#panel-box {

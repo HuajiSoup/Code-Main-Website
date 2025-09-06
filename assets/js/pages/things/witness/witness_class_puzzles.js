@@ -417,6 +417,7 @@ class PuzzleManager {
             areaShape = pxr.minized(areaShape);
 
             ttrList = ttrList.sort((ttrA, ttrB) => pxr.count(ttrB.shape) - pxr.count(ttrA.shape));
+            ttrList.forEach(ttr => ttr.shape = pxr.minized(ttr.shape));
             let normList  = ttrList.filter(ttr => ttr.tetrisType == TETRIS_TYPE.NORMAL).map(ttr => ttr.shape);
             let rotList   = ttrList.filter(ttr => ttr.tetrisType == TETRIS_TYPE.ROTATE).map(ttr => ttr.shape);
             // let clearList = ttrList.filter(ttr => ttr.tetrisType == TETRIS_TYPE.CLEAR).map(ttr => ttr.shape);
@@ -456,6 +457,7 @@ class PuzzleManager {
                 }
             }
         }
+        
         return SUCCESS;
     }
 }
